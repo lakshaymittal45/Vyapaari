@@ -1,0 +1,283 @@
+/* ═══════════════════════════════════════════════════════════════
+   Vyapaari — Premium Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Core palette */
+  --v-bg-primary: #0a0f1a;
+  --v-bg-surface: rgba(15, 23, 42, 0.65);
+  --v-bg-card: rgba(22, 33, 62, 0.55);
+  --v-glass: rgba(255, 255, 255, 0.04);
+  --v-glass-border: rgba(255, 255, 255, 0.08);
+  --v-glass-hover: rgba(255, 255, 255, 0.07);
+
+  /* Role accents */
+  --v-consumer: #14b8a6;
+  --v-consumer-glow: rgba(20, 184, 166, 0.25);
+  --v-shopkeeper: #f59e0b;
+  --v-shopkeeper-glow: rgba(245, 158, 11, 0.25);
+  --v-admin: #a78bfa;
+  --v-admin-glow: rgba(167, 139, 250, 0.25);
+
+  /* Gradients */
+  --v-gradient-primary: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
+  --v-gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  --v-gradient-cool: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+  --v-gradient-surface: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.4) 100%);
+
+  /* Text */
+  --v-text-primary: #f1f5f9;
+  --v-text-secondary: #94a3b8;
+  --v-text-muted: #64748b;
+
+  /* Spacing */
+  --v-radius-sm: 10px;
+  --v-radius-md: 16px;
+  --v-radius-lg: 24px;
+  --v-radius-xl: 32px;
+
+  /* Shadows */
+  --v-shadow-glow: 0 0 60px rgba(20, 184, 166, 0.08);
+  --v-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.15);
+  --v-shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.35);
+
+  /* Transitions */
+  --v-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v-duration: 350ms;
+}
+
+/* ── Global Reset & Body ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--v-bg-primary);
+  color: var(--v-text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated background mesh */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 10%, rgba(20, 184, 166, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 500px at 90% 20%, rgba(99, 102, 241, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 900px 400px at 50% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.015) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 60px 60px, 40px 40px;
+  animation: meshDrift 30s linear infinite;
+}
+
+@keyframes meshDrift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-60px); }
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* ── Glass Panel ── */
+.glass-panel {
+  background: var(--v-bg-card) !important;
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid var(--v-glass-border) !important;
+}
+
+/* ── Animations ── */
+.fade-in {
+  animation: fadeInUp 500ms var(--v-ease) both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-delay-1 { animation-delay: 80ms; }
+.fade-in-delay-2 { animation-delay: 160ms; }
+.fade-in-delay-3 { animation-delay: 240ms; }
+
+/* ── Hover Lift ── */
+.hover-lift {
+  transition: transform var(--v-duration) var(--v-ease),
+              box-shadow var(--v-duration) var(--v-ease),
+              border-color var(--v-duration) var(--v-ease);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--v-shadow-elevated);
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ── Shimmer Effect ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.04) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease infinite;
+}
+
+/* ── Pulse Glow ── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--v-consumer-glow); }
+  50% { box-shadow: 0 0 24px 4px var(--v-consumer-glow); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Gradient Text ── */
+.gradient-text {
+  background: var(--v-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: var(--v-gradient-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cool {
+  background: var(--v-gradient-cool);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Role-specific accent borders ── */
+.role-consumer { --role-accent: var(--v-consumer); --role-glow: var(--v-consumer-glow); }
+.role-shopkeeper { --role-accent: var(--v-shopkeeper); --role-glow: var(--v-shopkeeper-glow); }
+.role-admin { --role-accent: var(--v-admin); --role-glow: var(--v-admin-glow); }
+
+.role-accent-border {
+  border-top: 3px solid var(--role-accent, var(--v-consumer));
+}
+
+/* ── Status Step Animations ── */
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.status-active {
+  animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+/* ── Floating Action Glow ── */
+@keyframes fabFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.fab-float {
+  animation: fabFloat 3s ease-in-out infinite;
+}
+
+/* ── Slide In From Right ── */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 400ms var(--v-ease) both;
+}
+
+/* ── Scale In ── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 350ms var(--v-ease) both;
+}
+
+/* ── Staggered children ── */
+.stagger-children > * {
+  animation: fadeInUp 500ms var(--v-ease) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
